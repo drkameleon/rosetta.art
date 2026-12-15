@@ -114,7 +114,7 @@ define :rcTask [
             switch and? [prefix? line "=={{header|"] [contains? line "}}=="] [
                 ; Save previous solution
                 if currentLang [
-                    sol: to :rcSolution @[currentLang join.with:"\n" currentContent]!
+                    sol: to :rcSolution [currentLang join.with:"\n" currentContent]!
                     \_solutions: \_solutions ++ sol
                 ]
                 
@@ -134,7 +134,7 @@ define :rcTask [
         
         ; Extract last solution
         if currentLang [
-            sol: to :rcSolution @[currentLang join.with:"\n" currentContent]!
+            sol: to :rcSolution [currentLang join.with:"\n" currentContent]!
             \_solutions: \_solutions ++ sol
         ]
         
@@ -286,7 +286,7 @@ define :Rosetta [
         page: \wiki\page title
         if null? page -> return ø
         
-        return to :rcTask.content: page\content @[\wiki title]
+        return to :rcTask.content: page\content [\wiki title]
     ]
     
     unimplemented: method [lang :string][
@@ -303,7 +303,7 @@ define :Rosetta [
             [prefix? & "Category:"]
         
         return map cleanTitles 'title ->
-            to :rcTask @[\wiki title]
+            to :rcTask [\wiki title]
     ]
     
     implemented: method [lang :string][
@@ -317,7 +317,7 @@ define :Rosetta [
             [prefix? & "Category:"]
 
         return map cleanTitles 'title ->
-            to :rcTask @[\wiki title]
+            to :rcTask [\wiki title]
     ]
     
     drafts: method [][
@@ -333,7 +333,7 @@ define :Rosetta [
             [prefix? & "Category:"]
         
         return map cleanTitles 'title ->
-            to :rcTask @[\wiki title]
+            to :rcTask [\wiki title]
     ]
 
     ;------------------------------
